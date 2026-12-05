@@ -77,7 +77,7 @@
 
   <!-- Setup screen -->
   <div id="setup">
-    <h1>🏆 Team Quiz</h1>
+    <h1 id="quizTitle">🏆 Team Quiz</h1>
     <p>How many teams?</p>
     <div class="count-row" id="countRow">
       <button data-count="2" class="active">2</button>
@@ -111,32 +111,60 @@
   </div>
 
   <script>
-    var QUESTIONS = [
-      { q: "In which town was Jesus born?",
-        options: ["Jerusalem", "Nazareth", "Bethlehem", "Egypt"], answer: 2 },
-      { q: "Where was baby Jesus laid to sleep?",
-        options: ["In a crib", "In a manger", "In a basket", "In a boat"], answer: 1 },
-      { q: "What was the name of Jesus' mother?",
-        options: ["Mary", "Martha", "Ruth", "Sarah"], answer: 0 },
-      { q: "What job did Jesus do before He began teaching?",
-        options: ["Carpenter", "Fisherman", "Shepherd", "Farmer"], answer: 0 },
-      { q: "Who baptized Jesus in the Jordan River?",
-        options: ["Peter", "John the Baptist", "Paul", "Moses"], answer: 1 },
-      { q: "How many disciples did Jesus choose?",
-        options: ["3", "7", "10", "12"], answer: 3 },
-      { q: "At a wedding, Jesus turned water into what?",
-        options: ["Milk", "Honey", "Lemonade", "Wine"], answer: 3 },
-      { q: "Jesus fed 5,000 people with 5 loaves and how many fish?",
-        options: ["1", "2", "5", "12"], answer: 1 },
-      { q: "What did Jesus walk on during a storm?",
-        options: ["Fire", "Clouds", "Sand", "Water"], answer: 3 },
-      { q: "Which short man climbed a tree to see Jesus?",
-        options: ["Zacchaeus", "Peter", "Lazarus", "Thomas"], answer: 0 },
-      { q: "What animal did Jesus ride into Jerusalem?",
-        options: ["A horse", "A camel", "A donkey", "An elephant"], answer: 2 },
-      { q: "On which day after He died did Jesus come back to life?",
-        options: ["The 1st day", "The 2nd day", "The 3rd day", "The 7th day"], answer: 2 }
-    ];
+    // Question sets: team-quiz.html plays "bible", team-quiz.html?set=jesus plays "jesus"
+    var QUESTION_SETS = {
+      bible: { title: "🏆 Team Quiz", questions: [
+        { q: "Who built a big boat called the ark?",
+          options: ["Moses", "Noah", "David", "Peter"], answer: 1 },
+        { q: "How many days did God take to create the world (and then rest)?",
+          options: ["3", "5", "6", "10"], answer: 2 },
+        { q: "Who defeated the giant Goliath?",
+          options: ["David", "Samson", "Jonah", "Daniel"], answer: 0 },
+        { q: "Which big animal swallowed Jonah?",
+          options: ["A lion", "A bear", "A camel", "A big fish"], answer: 3 },
+        { q: "In which town was Jesus born?",
+          options: ["Jerusalem", "Nazareth", "Bethlehem", "Rome"], answer: 2 },
+        { q: "Who was thrown into a den of lions?",
+          options: ["Daniel", "Joseph", "Abraham", "Paul"], answer: 0 },
+        { q: "Who led God's people out of Egypt?",
+          options: ["Joshua", "Moses", "Elijah", "Noah"], answer: 1 },
+        { q: "How many disciples did Jesus choose?",
+          options: ["7", "10", "12", "40"], answer: 2 },
+        { q: "Jesus fed 5,000 people with 5 loaves and how many fish?",
+          options: ["1", "2", "5", "12"], answer: 1 },
+        { q: "Who was the first man God made?",
+          options: ["Adam", "Abel", "Isaac", "Jacob"], answer: 0 }
+      ] },
+      jesus: { title: "✝️ Jesus Quiz", questions: [
+        { q: "In which town was Jesus born?",
+          options: ["Jerusalem", "Nazareth", "Bethlehem", "Egypt"], answer: 2 },
+        { q: "Where was baby Jesus laid to sleep?",
+          options: ["In a crib", "In a manger", "In a basket", "In a boat"], answer: 1 },
+        { q: "What was the name of Jesus' mother?",
+          options: ["Mary", "Martha", "Ruth", "Sarah"], answer: 0 },
+        { q: "What job did Jesus do before He began teaching?",
+          options: ["Carpenter", "Fisherman", "Shepherd", "Farmer"], answer: 0 },
+        { q: "Who baptized Jesus in the Jordan River?",
+          options: ["Peter", "John the Baptist", "Paul", "Moses"], answer: 1 },
+        { q: "How many disciples did Jesus choose?",
+          options: ["3", "7", "10", "12"], answer: 3 },
+        { q: "At a wedding, Jesus turned water into what?",
+          options: ["Milk", "Honey", "Lemonade", "Wine"], answer: 3 },
+        { q: "Jesus fed 5,000 people with 5 loaves and how many fish?",
+          options: ["1", "2", "5", "12"], answer: 1 },
+        { q: "What did Jesus walk on during a storm?",
+          options: ["Fire", "Clouds", "Sand", "Water"], answer: 3 },
+        { q: "Which short man climbed a tree to see Jesus?",
+          options: ["Zacchaeus", "Peter", "Lazarus", "Thomas"], answer: 0 },
+        { q: "What animal did Jesus ride into Jerusalem?",
+          options: ["A horse", "A camel", "A donkey", "An elephant"], answer: 2 },
+        { q: "On which day after He died did Jesus come back to life?",
+          options: ["The 1st day", "The 2nd day", "The 3rd day", "The 7th day"], answer: 2 }
+      ] }
+    };
+    var setName = new URLSearchParams(location.search).get("set");
+    var QUIZ = QUESTION_SETS.hasOwnProperty(setName) ? QUESTION_SETS[setName] : QUESTION_SETS.bible;
+    var QUESTIONS = QUIZ.questions;
     var LETTERS = ["A", "B", "C", "D"];
     var TEAM_COLORS = ["#e03131", "#1c7ed6", "#2f9e44", "#9c36b5"];
     var DEFAULT_NAMES = ["Lions", "Eagles", "Lambs", "Doves"];
@@ -287,6 +315,8 @@
       }
     });
 
+    $("quizTitle").textContent = QUIZ.title;
+    document.title = QUIZ.title.replace(/^\S+\s/, "");
     renderNameInputs();
   </script>
 </body>
